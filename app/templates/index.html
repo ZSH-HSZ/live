@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamDesk · 直播控制台</title>
+  <link rel="stylesheet" href="https://fonts.font.im/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <div>
+        <h1>StreamDesk</h1>
+        <p>低延时 · 摄像头 WHIP / WHEP</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="pill" id="mtxStatus">MediaMTX 检测中…</span>
+      <span class="pill" id="streamMode">本地推流</span>
+      <span class="pill" id="apiStatus">API 连接中…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel create-panel">
+      <div class="panel-head">
+        <h2>创建直播</h2>
+        <p>创建后点选列表，用摄像头一键开播（需先启动 MediaMTX）。</p>
+      </div>
+      <form id="createForm" class="form">
+        <label>
+          <span>直播标题 *</span>
+          <input name="title" type="text" placeholder="例如：摄像头 Demo" required maxlength="128" />
+        </label>
+        <div class="form-row">
+          <label>
+            <span>主播 ID *</span>
+            <input name="anchor_id" type="text" placeholder="u1001" required maxlength="64" value="u1001" />
+          </label>
+          <label>
+            <span>主播昵称</span>
+            <input name="anchor_name" type="text" placeholder="可选" maxlength="64" value="本地主播" />
+          </label>
+        </div>
+        <label>
+          <span>简介</span>
+          <textarea name="description" rows="2" placeholder="一句话介绍本场直播"></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary" id="createBtn">创建直播间</button>
+      </form>
+      <div class="setup-tip">
+        <strong>本机收流服务</strong>
+        <code>./scripts/start-mediamtx.sh</code>
+        <span>或</span>
+        <code>docker compose up -d</code>
+      </div>
+    </section>
+
+    <section class="panel list-panel">
+      <div class="panel-head row">
+        <div>
+          <h2>直播列表</h2>
+          <p>选择一场，右侧摄像头开播。</p>
+        </div>
+        <div class="filters">
+          <select id="statusFilter">
+            <option value="">全部状态</option>
+            <option value="idle">未开播</option>
+            <option value="living">直播中</option>
+            <option value="paused">已暂停</option>
+            <option value="ended">已结束</option>
+          </select>
+          <button type="button" class="btn btn-ghost" id="refreshBtn">刷新</button>
+        </div>
+      </div>
+      <div id="liveList" class="live-list"></div>
+      <div id="listEmpty" class="empty hidden">暂无直播，先在左侧创建一个。</div>
+    </section>
+
+    <section class="panel detail-panel" id="detailPanel">
+      <div class="panel-head">
+        <h2>摄像头直播</h2>
+        <p id="detailHint">从列表中选择一场直播。</p>
+      </div>
+
+      <div id="detailEmpty" class="empty">选择直播后，可打开摄像头并推流到本机。</div>
+
+      <div id="detailBody" class="detail-body hidden">
+        <div class="detail-title-row">
+          <div>
+            <h3 id="detailTitle">—</h3>
+            <div class="meta-line">
+              <span class="status-badge" id="detailStatus">idle</span>
+              <span id="detailAnchor">—</span>
+              <span class="mono" id="detailStream">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stream-block camera-block">
+          <div class="block-head">
+            <h4>摄像头开播</h4>
+            <span class="hint" id="camHint">低延时：WHIP 推流 → WHEP 拉流（不用 HLS）</span>
+          </div>
+          <div class="camera-grid">
+            <div class="player-shell local-cam">
+              <video id="localPreview" autoplay muted playsinline></video>
+              <div class="player-overlay" id="camOverlay">
+                <p>尚未开启摄像头</p>
+              </div>
+              <span class="cam-badge" id="publishBadge">未推流</span>
+            </div>
+            <div class="player-shell">
+              <video id="player" autoplay playsinline muted></video>
+              <div class="player-overlay" id="playerOverlay">
+                <p>观众端低延时预览（WHEP）</p>
+              </div>
+            </div>
+          </div>
+          <div class="actions cam-actions">
+            <button type="button" class="btn btn-ghost" id="openCamBtn">打开摄像头</button>
+            <button type="button" class="btn btn-primary" id="startPublishBtn" disabled>开始直播</button>
+            <button type="button" class="btn btn-danger" id="stopPublishBtn" disabled>停止直播</button>
+            <button type="button" class="btn btn-ghost" id="playHlsBtn">刷新观众画面</button>
+          </div>
+        </div>
+
+        <div class="stream-block">
+          <div class="block-head">
+            <h4>OBS 推流（可选）</h4>
+            <button type="button" class="btn btn-ghost btn-sm" id="reloadPushBtn">刷新</button>
+          </div>
+          <div class="field-copy">
+            <label>服务器</label>
+            <div class="copy-row">
+              <code id="rtmpServer">—</code>
+              <button type="button" class="btn btn-ghost btn-sm" data-copy="rtmpServer">复制</button>
+            </div>
+          </div>
+          <div class="field-copy">
+            <label>串流密钥</label>
+            <div class="copy-row">
+              <code id="streamKey">—</code>
+              <button type="button" class="btn btn-ghost btn-sm" data-copy="streamKey">复制</button>
+            </div>
+          </div>
+          <div class="field-copy">
+            <label>WHIP 地址（浏览器推流）</label>
+            <div class="copy-row">
+              <code id="whipUrl">—</code>
+              <button type="button" class="btn btn-ghost btn-sm" data-copy="whipUrl">复制</button>
+            </div>
+          </div>
+          <p class="expire" id="pushExpire"></p>
+        </div>
+
+        <div class="stream-block">
+          <div class="block-head">
+            <h4>拉流地址</h4>
+            <button type="button" class="btn btn-ghost btn-sm" id="reloadPullBtn">刷新</button>
+          </div>
+          <div id="pullUrls" class="pull-grid"></div>
+          <p class="expire" id="pullExpire"></p>
+        </div>
+
+        <div class="danger-zone">
+          <button type="button" class="btn btn-ghost btn-danger-text" id="deleteBtn">删除本场直播</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <!-- 低延时模式只用 WHEP，不再依赖 hls.js；若以后要 HLS 可用 bootcdn -->
+  <!-- <script src="https://cdn.bootcdn.net/ajax/libs/hls.js/1.5.17/hls.min.js"></script> -->
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

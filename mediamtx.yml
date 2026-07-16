@@ -1,0 +1,38 @@
+###############################################
+# MediaMTX 本地低延时 Demo
+# 主路径：摄像头 WHIP → WHEP（WebRTC，亚秒级）
+###############################################
+
+logLevel: info
+
+pathDefaults:
+  source: publisher
+
+paths:
+  all_others:
+
+rtmp: yes
+rtmpAddress: :1935
+
+rtsp: yes
+rtspAddress: :8554
+
+# HLS 仅兼容；主观看路径是 WHEP
+hls: yes
+hlsAddress: :8888
+hlsAllowOrigin: "*"
+hlsAlwaysRemux: yes
+hlsVariant: lowLatency
+hlsSegmentCount: 3
+hlsSegmentDuration: 500ms
+hlsPartDuration: 100ms
+
+webrtc: yes
+webrtcAddress: :8889
+webrtcAllowOrigin: "*"
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: :8189
+webrtcIPsFromInterfaces: no
+webrtcAdditionalHosts: [127.0.0.1]
+# 本机 Demo 不走公网 STUN，加快 ICE
+webrtcICEServers2: []

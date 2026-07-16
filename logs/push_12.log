@@ -1,0 +1,17 @@
+2026-07-16 15:07:27,779 INFO 目标: http://127.0.0.1:8889/live/u1001_8472f08483/whip
+2026-07-16 15:07:27,953 INFO 使用视频: [1] “Galaxy Mate ov mi 17”的相机
+2026-07-16 15:07:30,561 INFO POST WHIP: http://127.0.0.1:8889/live/u1001_8472f08483/whip
+2026-07-16 15:07:30,564 INFO WHIP resource: http://127.0.0.1:8889/live/u1001_8472f08483/whip/c6c7faa4-3c2e-4027-876d-1108db7faed7
+2026-07-16 15:07:30,565 INFO 推流中… 在页面刷新观众画面（WHEP）即可观看。Ctrl+C 停止。
+2026-07-16 15:07:30,565 INFO Connection(0) Check CandidatePair(('172.21.6.69', 63951) -> ('127.0.0.1', 8189)) State.FROZEN -> State.WAITING
+2026-07-16 15:07:30,565 INFO Connection(0) Check CandidatePair(('198.19.0.1', 51727) -> ('127.0.0.1', 8189)) State.FROZEN -> State.WAITING
+2026-07-16 15:07:30,565 INFO Connection(0) Discovered peer reflexive candidate Candidate(swKTk21VwL 1 udp 2130706431 172.21.6.69 8189 typ prflx)
+2026-07-16 15:07:30,565 INFO PeerConnection 状态: connecting
+2026-07-16 15:07:30,565 INFO Connection(0) Check CandidatePair(('172.21.6.69', 63951) -> ('172.21.6.69', 8189)) State.WAITING -> State.IN_PROGRESS
+2026-07-16 15:07:30,565 INFO Connection(0) Check CandidatePair(('172.21.6.69', 63951) -> ('127.0.0.1', 8189)) State.WAITING -> State.IN_PROGRESS
+2026-07-16 15:07:30,565 INFO Connection(0) Check CandidatePair(('172.21.6.69', 63951) -> ('172.21.6.69', 8189)) State.IN_PROGRESS -> State.SUCCEEDED
+2026-07-16 15:07:30,565 INFO Connection(0) Check CandidatePair(('198.19.0.1', 51727) -> ('127.0.0.1', 8189)) State.WAITING -> State.FAILED
+2026-07-16 15:07:30,565 INFO Connection(0) ICE completed
+2026-07-16 15:07:30,565 INFO Connection(0) Check CandidatePair(('172.21.6.69', 63951) -> ('127.0.0.1', 8189)) failed : source address mismatch
+2026-07-16 15:07:30,565 INFO Connection(0) Check CandidatePair(('172.21.6.69', 63951) -> ('127.0.0.1', 8189)) State.IN_PROGRESS -> State.FAILED
+2026-07-16 15:07:30,595 INFO PeerConnection 状态: connected

@@ -1,0 +1,18 @@
+2026-07-16 15:24:07,895 INFO 目标: http://127.0.0.1:8889/live/u1001_dd910748c3/whip
+2026-07-16 15:24:08,062 INFO 使用视频: [0] FaceTime高清相机
+2026-07-16 15:24:09,308 WARNING 无法探测设备分辨率，使用默认 1280x720
+2026-07-16 15:24:09,785 INFO POST WHIP: http://127.0.0.1:8889/live/u1001_dd910748c3/whip
+2026-07-16 15:24:09,796 INFO WHIP resource: http://127.0.0.1:8889/live/u1001_dd910748c3/whip/63b43db7-91a7-4c18-90b3-66ee50aa980b
+2026-07-16 15:24:09,796 INFO 推流中… 在页面刷新观众画面（WHEP）即可观看。Ctrl+C 停止。
+2026-07-16 15:24:09,797 INFO Connection(0) Check CandidatePair(('172.21.6.69', 60788) -> ('127.0.0.1', 8189)) State.FROZEN -> State.WAITING
+2026-07-16 15:24:09,797 INFO Connection(0) Check CandidatePair(('198.19.0.1', 57801) -> ('127.0.0.1', 8189)) State.FROZEN -> State.WAITING
+2026-07-16 15:24:09,797 INFO Connection(0) Discovered peer reflexive candidate Candidate(t07aRUb99I 1 udp 2130706431 172.21.6.69 8189 typ prflx)
+2026-07-16 15:24:09,797 INFO PeerConnection 状态: connecting
+2026-07-16 15:24:09,797 INFO Connection(0) Check CandidatePair(('172.21.6.69', 60788) -> ('172.21.6.69', 8189)) State.WAITING -> State.IN_PROGRESS
+2026-07-16 15:24:09,797 INFO Connection(0) Check CandidatePair(('172.21.6.69', 60788) -> ('127.0.0.1', 8189)) State.WAITING -> State.IN_PROGRESS
+2026-07-16 15:24:09,797 INFO Connection(0) Check CandidatePair(('172.21.6.69', 60788) -> ('172.21.6.69', 8189)) State.IN_PROGRESS -> State.SUCCEEDED
+2026-07-16 15:24:09,797 INFO Connection(0) Check CandidatePair(('198.19.0.1', 57801) -> ('127.0.0.1', 8189)) State.WAITING -> State.FAILED
+2026-07-16 15:24:09,797 INFO Connection(0) ICE completed
+2026-07-16 15:24:09,797 INFO Connection(0) Check CandidatePair(('172.21.6.69', 60788) -> ('127.0.0.1', 8189)) failed : source address mismatch
+2026-07-16 15:24:09,797 INFO Connection(0) Check CandidatePair(('172.21.6.69', 60788) -> ('127.0.0.1', 8189)) State.IN_PROGRESS -> State.FAILED
+2026-07-16 15:24:09,825 INFO PeerConnection 状态: connected
